@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gollapudi Mani | Data Engineer</title>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #111827;
+      --bg3: #1a2235;
+      --accent: #00c6ff;
+      --accent2: #7b2ff7;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --card: #141c2e;
+      --border: #1e2d4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,14,26,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 80px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,47,247,0.15), transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -200px; left: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,198,255,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 700px; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(0,198,255,0.1);
+      border: 1px solid rgba(0,198,255,0.3);
+      color: var(--accent);
+      padding: 4px 14px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem; color: var(--muted);
+      margin-bottom: 2rem; max-width: 600px;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 6px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; transition: all .25s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800; margin-bottom: 0.5rem;
+    }
+    .section-divider {
+      width: 50px; height: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 2px; margin-bottom: 3rem;
+    }
+
+    /* STATS BAR */
+    .stats {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 5%;
+      display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    /* ABOUT */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .about-text p + p { margin-top: 1rem; }
+    .contact-list { list-style: none; margin-top: 1.5rem; }
+    .contact-list li {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--muted); font-size: 0.9rem; margin-bottom: 0.7rem;
+    }
+    .contact-list .icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--bg3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-list a { color: var(--accent); text-decoration: none; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    /* SKILLS */
+    #skills { background: var(--bg2); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .skill-card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .skill-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--text); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.75rem;
+      padding: 3px 10px; border-radius: 4px;
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+      border-radius: 2px;
+    }
+    .timeline-item { position: relative; margin-bottom: 3rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -2.4rem; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,198,255,0.2);
+    }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem;
+      transition: border-color .25s;
+    }
+    .exp-card:hover { border-color: var(--accent); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .exp-role { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .exp-date {
+      font-size: 0.8rem; color: var(--accent);
+      background: rgba(0,198,255,0.1);
+      border: 1px solid rgba(0,198,255,0.25);
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .exp-company { color: var(--accent2); font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+    .exp-points { list-style: none; }
+    .exp-points li {
+      color: var(--muted); font-size: 0.9rem; line-height: 1.7;
+      padding: 4px 0 4px 1.2rem; position: relative;
+    }
+    .exp-points li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--accent); font-size: 0.8rem;
+    }
+
+    /* CERTIFICATIONS */
+    #certifications { background: var(--bg2); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .cert-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+    .cert-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .cert-icon.aws { background: rgba(255,153,0,0.15); }
+    .cert-icon.gcp { background: rgba(66,133,244,0.15); }
+    .cert-icon.azure { background: rgba(0,120,215,0.15); }
+    .cert-title { font-size: 0.9rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .cert-issuer { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    /* EDUCATION */
+    #education { background: var(--bg); }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      display: flex; align-items: center; gap: 1.5rem;
+      max-width: 700px;
+    }
+    .edu-icon {
+      width: 60px; height: 60px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,198,255,0.2), rgba(123,47,247,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; flex-shrink: 0;
+    }
+    .edu-degree { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .edu-school { color: var(--accent); font-size: 0.9rem; margin-top: 4px; }
+    .edu-location { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2.5rem 5%;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .stats { gap: 2rem; }
+      nav { padding: 0 4%; }
+      .nav-links { gap: 1rem; }
+    }
+    @media (max-width: 500px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1>Gollapudi<br/><span>Mani</span></h1>
+    <p class="hero-subtitle">
+      Data Engineer with 4+ years of experience building scalable data platforms across Azure, AWS, and GCP — from real-time pipelines to AI/ML-ready data warehouses.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Azure</span>
+      <span class="badge">AWS</span>
+      <span class="badge">GCP</span>
+      <span class="badge">Apache Spark</span>
+      <span class="badge">Databricks</span>
+      <span class="badge">Snowflake</span>
+      <span class="badge">Python</span>
+      <span class="badge">Kafka</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:mgollapudi5@gmail.com" class="btn btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">4+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Cloud Platforms</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Technologies</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">About Me</div>
+  <div class="section-divider"></div>
+  <div class="about-grid">
+    <div>
+      <div class="about-text">
+        <p>
+          I'm a Data Engineer passionate about designing and delivering scalable data platforms that power modern analytics and AI. With hands-on experience across Azure, AWS, and GCP, I bridge the gap between raw data and business intelligence.
+        </p>
+        <p>
+          My expertise spans batch and real-time data pipelines using Azure Data Factory, Databricks, Apache Spark, Hadoop, and cloud data warehouses such as Synapse and Snowflake. I have a strong foundation in data modeling, ETL/ELT, data migration, and performance optimization for large-scale analytics and AI/ML workloads.
+        </p>
+        <p>
+          I actively leverage AI/ML, LLMs, and Generative AI to accelerate development, improve data quality, and enable intelligent analytics solutions — including the use of GitHub Copilot in day-to-day engineering workflows.
+        </p>
+      </div>
+    </div>
+    <div>
+      <ul class="contact-list">
+        <li>
+          <div class="icon">✉️</div>
+          <div><a href="mailto:mgollapudi5@gmail.com">mgollapudi5@gmail.com</a></div>
+        </li>
+        <li>
+          <div class="icon">📞</div>
+          <div>+1 (321) 577-1907</div>
+        </li>
+        <li>
+          <div class="icon">📍</div>
+          <div>Jacksonville, Florida, USA</div>
+        </li>
+        <li>
+          <div class="icon">🎓</div>
+          <div>M.S. Computer Science — Harrisburg University</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Know</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="section-divider"></div>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <h3>Cloud Platforms</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS (S3, EC2, EMR, Redshift, Lambda, Kinesis)</span>
+        <span class="skill-tag">Azure (ADF, ADLS Gen2, Databricks, Synapse)</span>
+        <span class="skill-tag">GCP (BigQuery, Pub/Sub, Dataflow)</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">⚡</div>
+      <h3>Big Data &amp; Streaming</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Apache Spark</span>
+        <span class="skill-tag">PySpark</span>
+        <span class="skill-tag">Hadoop (HDFS, Hive, Pig)</span>
+        <span class="skill-tag">Apache Kafka</span>
+        <span class="skill-tag">Flink</span>
+        <span class="skill-tag">Airflow</span>
+        <span class="skill-tag">Snowflake</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🗄️</div>
+      <h3>Data Warehousing &amp; Databases</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Snowflake</span>
+        <span class="skill-tag">Redshift</span>
+        <span class="skill-tag">Synapse</span>
+        <span class="skill-tag">Teradata</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Oracle</span>
+        <span class="skill-tag">MongoDB</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <h3>Programming &amp; Scripting</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Scala</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">PySpark</span>
+        <span class="skill-tag">Shell Scripting</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🔄</div>
+      <h3>ETL / ELT &amp; Integration</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Azure Data Factory</span>
+        <span class="skill-tag">Apache NiFi</span>
+        <span class="skill-tag">Informatica</span>
+        <span class="skill-tag">Talend</span>
+        <span class="skill-tag">SSIS</span>
+        <span class="skill-tag">dbt</span>
+        <span class="skill-tag">Airflow</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <h3>AI / ML / GenAI</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">ML Pipelines</span>
+        <span class="skill-tag">Feature Engineering</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">LLM Integration</span>
+        <span class="skill-tag">Generative AI</span>
+        <span class="skill-tag">GitHub Copilot</span>
+        <span class="skill-tag">SageMaker</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <h3>DevOps &amp; CI/CD</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">Terraform</span>
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">GitLab CI/CD</span>
+        <span class="skill-tag">AWS CodePipeline</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🔌</div>
+      <h3>APIs &amp; Integration</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">RESTful APIs</span>
+        <span class="skill-tag">GraphQL</span>
+        <span class="skill-tag">JSON</span>
+        <span class="skill-tag">XML</span>
+        <span class="skill-tag">SOAP</span>
+        <span class="skill-tag">Microservices</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work History</div>
+  <div class="section-title">Professional Experience</div>
+  <div class="section-divider"></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Azure Data Engineer</div>
+          <div class="exp-date">Oct 2024 – Present</div>
+        </div>
+        <div class="exp-company">TIAA Bank — Jacksonville, Florida, USA</div>
+        <ul class="exp-points">
+          <li>Designed and optimized scalable ETL/ELT pipelines using Azure Data Factory for efficient data ingestion across financial and banking systems.</li>
+          <li>Managed large-scale datasets in Azure SQL Database, SQL Managed Instance, and Cosmos DB for analytics and reporting.</li>
+          <li>Deployed containerized data solutions using AKS and Docker with CI/CD via Azure DevOps and GitHub Copilot.</li>
+          <li>Built real-time streaming solutions with Apache Kafka and Azure Event Hubs for low-latency financial analytics.</li>
+          <li>Applied AI/ML, NLP, LLMs, and Generative AI to banking workflows for fraud detection, risk management, and customer analytics.</li>
+          <li>Implemented cloud data warehousing with Snowflake and Azure Synapse Analytics, optimizing for AI/ML-ready datasets.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">AWS Data Engineer</div>
+          <div class="exp-date">Mar 2024 – Sep 2024</div>
+        </div>
+        <div class="exp-company">Arthrex — Naples, Florida, USA</div>
+        <ul class="exp-points">
+          <li>Designed scalable data integration pipelines using AWS Lambda, S3, DynamoDB, Redshift, and EMR for enterprise applications.</li>
+          <li>Processed large-scale datasets with PySpark, Spark SQL, Hive, and Scala for real-time reporting and analytics.</li>
+          <li>Automated CI/CD workflows using AWS CodePipeline, CodeBuild, Terraform, Docker, and Kubernetes.</li>
+          <li>Developed ML pipelines and predictive models with AWS SageMaker, TensorFlow, PyTorch, and Scikit-learn.</li>
+          <li>Built real-time streaming with AWS Kinesis, Apache Kafka, and Flink for operational decision-making.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">GCP Data Engineer</div>
+          <div class="exp-date">Jan 2023 – Jul 2023</div>
+        </div>
+        <div class="exp-company">Five Star Business Finance Limited — Chennai, India</div>
+        <ul class="exp-points">
+          <li>Designed scalable data lakes and ETL pipelines using GCS, BigQuery, Cloud SQL, Apache NiFi, and Dataproc.</li>
+          <li>Developed real-time streaming workflows with Pub/Sub, Apache Kafka, Apache Beam, and Spark.</li>
+          <li>Built ML and AI pipelines using TensorFlow, AI Platform, and Python for predictive analytics and NLP.</li>
+          <li>Automated CI/CD pipelines and cloud infrastructure with Cloud Build, Terraform, and GKE.</li>
+          <li>Implemented data governance and visualization with Cloud IAM, Looker Studio, and MongoDB.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Data Engineer</div>
+          <div class="exp-date">Jun 2021 – Dec 2022</div>
+        </div>
+        <div class="exp-company">Comcast — Chennai, India</div>
+        <ul class="exp-points">
+          <li>Designed large-scale ETL/ELT pipelines using PySpark, Spark SQL, Python, and AWS Redshift on terabytes of data from S3, SQL Server, and Oracle.</li>
+          <li>Built real-time streaming with Apache Kafka, Spark Streaming, and Databricks integrating into Snowflake and Elasticsearch.</li>
+          <li>Implemented CI/CD pipelines using Terraform, Jenkins, and Maven with monitoring via CloudWatch and Azure Monitor.</li>
+          <li>Engineered reusable data frameworks including Hive UDF libraries, Databricks jobs, and Lambda-triggered ingestion pipelines across ADLS, S3, and Snowflake.</li>
+          <li>Enhanced data governance and orchestration using Airflow, dbt, and MLflow for model-ready datasets.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="section-divider"></div>
+  <div class="cert-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon aws">☁️</div>
+      <div>
+        <div class="cert-title">AWS Certified Solutions Architect – Associate</div>
+        <div class="cert-issuer">Amazon Web Services &nbsp;·&nbsp; SAA-C03</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon gcp">🌐</div>
+      <div>
+        <div class="cert-title">Google Cloud Certified Professional Data Engineer</div>
+        <div class="cert-issuer">Google Cloud</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon azure">🔷</div>
+      <div>
+        <div class="cert-title">Microsoft Certified: Azure Data Fundamentals</div>
+        <div class="cert-issuer">Microsoft</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon azure">🔷</div>
+      <div>
+        <div class="cert-title">Microsoft Certified: Data Engineer Associate</div>
+        <div class="cert-issuer">Microsoft &nbsp;·&nbsp; DP-203</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <div class="section-title">Education</div>
+  <div class="section-divider"></div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Master of Science – Computer Science</div>
+      <div class="edu-school">Harrisburg University of Science and Technology</div>
+      <div class="edu-location">Pennsylvania, USA</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Gollapudi Mani &nbsp;·&nbsp; Data Engineer &nbsp;·&nbsp; <a href="mailto:mgollapudi5@gmail.com">mgollapudi5@gmail.com</a> &nbsp;·&nbsp; +1 (321) 577-1907</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.5;">Built with HTML &amp; CSS</p>
+</footer>
+
+</body>
+</html>
